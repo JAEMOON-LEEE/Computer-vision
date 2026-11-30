@@ -2,6 +2,8 @@
 
 이 브랜치는 포트홀·낙하물과 시선유도봉·맨홀·가드레일의 주간 합성 데이터 실험을 공유한다. **실제 도로에 적용할 수 있는 완성 모델이 아니라 연구용 결과**다. 아래 내용이 이전 날짜의 실험 문서보다 최신이다.
 
+2026-11-30 공유 업데이트: 영상 검증 대시보드에서 통합 모델과 주간 포트홀·낙하물 전용 모델을 선택할 수 있다. 시설물 이상 검출 의심 팝업과 검출별 색상, 실제 보도 링크, Unity 시연 정지 이미지 5장을 추가했다. 시설물 팝업은 단일 프레임 검출이며 정상 기준 비교나 고장 확정이 아니다. 세부 사항과 모델 경로는 [대시보드 시연 기록](dashboard_road_demo_20261123.md)을 참고한다.
+
 ## 이번에 달라진 점
 
 - 차량 충돌을 새 데이터 수집과 학습 대상에서 제외하고 기존 충돌 자산은 보존했다. 신호등 고장도 현재 학습 대상에서 제외했다.
@@ -11,7 +13,7 @@
 
 ## 사용할 때 알아둘 점
 
-- 가중치: [`detection/models/centerline-no-vehicle-yolo11n.pt`](../detection/models/centerline-no-vehicle-yolo11n.pt), Git LFS. SHA-256 `d5fb75fc142eb5f8e5da3b675d010b70784255630be743dcbd1533f91a9664d4`. 전체 화면 512픽셀 입력 실험용이며 자동 배포·대시보드 연결은 하지 않았다.
+- 가중치: [`detection/models/centerline-no-vehicle-yolo11n.pt`](../detection/models/centerline-no-vehicle-yolo11n.pt), Git LFS. SHA-256 `d5fb75fc142eb5f8e5da3b675d010b70784255630be743dcbd1533f91a9664d4`. 전체 화면 512픽셀 입력 실험용이며 수동 검증 대시보드에 연결했다. 자동 배포는 하지 않았다.
 - 클래스: `pothole`, `debris`, `delineator_normal`, `delineator_broken`, `delineator_fallen`, `manhole_normal`, `manhole_abnormal`, `guardrail_normal`, `guardrail_abnormal`. 유도봉 누락은 검출 클래스로 학습하지 않았다. 검출이 없으면 누락이나 정상으로 확정하지 않는다.
 - 모든 시험은 동일 가상 도시와 유사 카메라 시야의 주간 합성 이미지다. 일부 기존 시험 자료는 이전 실험에서 관찰됐다. 가림을 고려하지 않은 투영 상자이고 정답에 대한 사람 전수 검수는 끝나지 않았다. 실제 CCTV·새 장소·새 카메라·차량 가림에 대한 일반화와 연속 영상의 오경고율은 미검증이다.
 - 원본 캡처·전체 학습 데이터·실험 로그는 이번 브랜치에 포함하지 않았다. 기존 `runs/`·`datasets/`와 Unity 생성 결과는 Git 제외 대상으로, 학습·재현 스크립트는 [`experiments/centerline-no-vehicle/`](../experiments/centerline-no-vehicle/)에 참고용으로 제공한다. 이 스크립트는 기존 로컬 원본·이전 가중치와 `runs/centerline-near-20261118/` 경로를 필요로 해 이 저장소만 내려받아 바로 재학습할 수 없다.

@@ -19,7 +19,7 @@ def health():
 
 
 class SessionIn(BaseModel):
-    model: Literal["day-night", "day", "collision-v2", "real-traffic", "real-coco"] = "day-night"
+    model: Literal["day-night", "day", "collision-v2", "real-traffic", "real-coco", "unified-centerline", "road-hazards-day"] = "day-night"
     simulation_collision_policy: bool = False
     real_incident_scene: bool = False
     source_kind: Literal["image", "video", "screen"]
@@ -58,7 +58,7 @@ class FrameIn(BaseModel):
 
 
 class ReviewIn(BaseModel):
-    expected_case: Literal["unspecified", "normal", "pothole", "debris", "rear_end", "structure_impact"] = "unspecified"
+    expected_case: Literal["unspecified", "normal", "pothole", "debris", "delineator", "guardrail", "manhole", "rear_end", "structure_impact"] = "unspecified"
     judgment: Literal["unreviewed", "detected", "missed", "false_alarm", "normal"] = "unreviewed"
     notes: str = Field(default="", max_length=3000)
 

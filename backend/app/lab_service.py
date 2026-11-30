@@ -18,6 +18,10 @@ from detection.warnings import WarningEngine
 ROOT = Path(__file__).resolve().parents[2]
 MODELS = {"day-night": "simulation-cctv-day-night.pt", "day": "simulation-cctv-queue.pt",
           "collision-v2":"simulation-cctv-collision-v2.pt", "real-traffic":"real-traffic.pt", "real-coco":"yolo11s.pt"}
+ROAD_MODELS = {
+    "unified-centerline": ("detection/models/centerline-no-vehicle-yolo11n.pt", "d5fb75fc142eb5f8e5da3b675d010b70784255630be743dcbd1533f91a9664d4", 512),
+    "road-hazards-day": ("detection/models/day-road-hazards-yolo11n.pt", "f929bf23fdf1661b1c7e2a0f36ea1accea45e23901a0020fbe7b90675f4e710e", 416),
+}
 
 
 def now():
@@ -57,6 +61,13 @@ def decode_frame(value):
 
 def detector_factory(model, confidence, tracking):
     from detection.engine import Detector
+    if model in ROAD_MODELS:
+        import hashlib
+        relative, expected, size = ROAD_MODELS[model]
+        path = ROOT / relative
+        if hashlib.sha256(path.read_bytes()).hexdigest() != expected:
+            raise ValueError("Road hazard weights differ from the selected model")
+        return Detector(str(path), track=tracking, conf=confidence, focus=None, imgsz=size)
     if model=="real-coco":
         import hashlib
         if hashlib.sha256((ROOT/"detection/models/yolo11s.pt").read_bytes()).hexdigest()!="85a76fe86dd8afe384648546b56a7a78580c7cb7b404fc595f97969322d502d5":

@@ -42,5 +42,5 @@ export function clock(seconds: number) {
   return `${Math.floor(seconds/60).toString().padStart(2, "0")}:${(seconds%60).toFixed(2).padStart(5, "0")}`;
 }
 
-export const classLabels: Record<string, string> = { person: "보행자", car: "승용차", truck: "트럭", bus: "버스", motorcycle: "오토바이", bicycle: "자전거", pothole: "포트홀", debris: "낙하물", barrier: "구조물" };
+export const classLabels: Record<string, string> = { person: "보행자", car: "승용차", truck: "트럭", bus: "버스", motorcycle: "오토바이", bicycle: "자전거", pothole: "포트홀", debris: "낙하물", barrier: "구조물", delineator_normal: "유도봉 정상", delineator_broken: "유도봉 파손", delineator_fallen: "유도봉 쓰러짐", guardrail_normal: "가드레일 정상", guardrail_abnormal: "가드레일 이상", manhole_normal: "맨홀 정상", manhole_abnormal: "맨홀 이상" };
 export const alertLabels: Record<string, string> = { road_damage: "도로 파임 의심", road_debris: "도로 낙하물 의심", suspected_vehicle_collision: "차량 추돌 의심", suspected_vehicle_structure_collision: "구조물 충돌 의심", suspected_traffic_incident_scene:"실제 사고 장면 의심 · 구간 검토" };
