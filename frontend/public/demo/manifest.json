@@ -1,0 +1,42 @@
+{
+  "pothole": {
+    "source": "simulation/TwinSightSim/TwinSightExport/unified-yolo-closer-no-vehicle-road-20261118/novehicle-test-v1-s193000001_20261118_003537/frames/000000.jpg",
+    "frame_count_in_session": 1,
+    "seed": 193000001,
+    "scenario": "Small",
+    "class": "pothole",
+    "tracked_vehicle_count": 0
+  },
+  "debris": {
+    "source": "simulation/TwinSightSim/TwinSightExport/unified-yolo-closer-no-vehicle-road-20261118/novehicle-test-v5-s193000005_20261118_003537/frames/000000.jpg",
+    "frame_count_in_session": 1,
+    "seed": 193000005,
+    "scenario": "SmallBlock",
+    "class": "debris",
+    "tracked_vehicle_count": 0
+  },
+  "delineator": {
+    "source": "simulation/TwinSightSim/TwinSightExport/centerline-nearest-day-20261118/facility-test-Day-DelineatorBroken-s223000001_20261118_183621/frames/000000.jpg",
+    "frame_count_in_session": 1,
+    "seed": 223000001,
+    "scenario": "DelineatorBroken",
+    "class": "delineator_broken",
+    "tracked_vehicle_count": 0
+  },
+  "guardrail": {
+    "source": "simulation/TwinSightSim/TwinSightExport/centerline-nearest-day-20261118/facility-test-Day-GuardrailBent-s223000006_20261118_183622/frames/000000.jpg",
+    "frame_count_in_session": 1,
+    "seed": 223000006,
+    "scenario": "GuardrailBent",
+    "class": "guardrail_abnormal",
+    "tracked_vehicle_count": 0
+  },
+  "manhole": {
+    "source": "simulation/TwinSightSim/TwinSightExport/centerline-nearest-day-20261118/facility-test-Day-ManholeDisplaced-s223000016_20261118_183623/frames/000000.jpg",
+    "frame_count_in_session": 1,
+    "seed": 223000016,
+    "scenario": "ManholeDisplaced",
+    "class": "manhole_abnormal",
+    "tracked_vehicle_count": 0
+  }
+}

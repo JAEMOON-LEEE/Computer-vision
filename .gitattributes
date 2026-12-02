@@ -13,5 +13,6 @@ simulation/TwinSightSim/Assets/ThirdParty/**/*.jpg filter=lfs diff=lfs merge=lfs
 simulation/TwinSightSim/Assets/ThirdParty/**/*.jpeg filter=lfs diff=lfs merge=lfs -text
 simulation/TwinSightSim/Assets/ThirdParty/**/*.tif filter=lfs diff=lfs merge=lfs -text
 detection/models/*.pt filter=lfs diff=lfs merge=lfs -text
+detection/models/day-road-hazards-yolo11n.pt -filter -diff -merge -text
 detection/models/*.xml filter=lfs diff=lfs merge=lfs -text
 training_artifacts/**/*.zip.xz filter=lfs diff=lfs merge=lfs -text

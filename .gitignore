@@ -10,6 +10,7 @@ datasets/
 runs/
 detection/models/*
 !detection/models/scenario-hazards.pt
+!detection/models/day-road-hazards-yolo11n.pt
 
 # Unity (simulation/TwinSightSim)
 simulation/**/[Ll]ibrary/
