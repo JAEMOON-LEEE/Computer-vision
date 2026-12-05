@@ -9,7 +9,7 @@ import re
 import time
 from pathlib import Path
 
-from .taxonomy import CATEGORIES, CATEGORY_IDS, ROAD_MODEL_CLASSES, TRAFFIC, model_classes
+from .taxonomy import CATEGORIES, CATEGORY_IDS, ROAD_MODEL_CLASSES, PRIMARY_COMBINED_CLASSES, model_classes
 
 
 def resolve_weights(value: str) -> Path:
@@ -74,7 +74,7 @@ class Detector:
         self.models = []
         self.track = track
         self.focus = focus
-        requests = [("primary", weights, TRAFFIC if road_weights else CATEGORIES, conf)]
+        requests = [("primary", weights, PRIMARY_COMBINED_CLASSES if road_weights else CATEGORIES, conf)]
         if focus is not None:
             # Separate existing ByteTrack instances: never feed two views into one tracker.
             requests.append(("focus", weights, CATEGORIES, conf))

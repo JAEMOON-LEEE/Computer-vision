@@ -40,6 +40,8 @@ namespace TwinSight.Simulation
         [NonSerialized] public bool useCloserFacilityPositions;
         [NonSerialized] public bool useCenterlineFacilities;
         [NonSerialized] public bool useNearestFacilityPositions;
+        // Opt-in foreground centerline placement for the marked CCTV road segment.
+        [NonSerialized] public bool useMarkedDelineatorRegion;
 
         public void BeginFacilityEpisode(FacilityCase variant)
         {
@@ -57,9 +59,9 @@ namespace TwinSight.Simulation
                 variant == FacilityCase.GuardrailNormalCurved || variant == FacilityCase.GuardrailNormalJoint || variant == FacilityCase.GuardrailNormalLight ||
                 variant == FacilityCase.ManholeNormalPattern || variant == FacilityCase.ManholeNormalWorn ||
                 variant == FacilityCase.GuardrailNormalShadow || variant == FacilityCase.ManholeNormalShadow;
-            float x = useNearestFacilityPositions ? Range(-7f, -3f) : useCloserFacilityPositions ? Range(-1f, 5f) : Range(10f, 14f);
+            float x = post && useMarkedDelineatorRegion ? Range(-6f, -4f) : useNearestFacilityPositions ? Range(-7f, -3f) : useCloserFacilityPositions ? Range(-1f, 5f) : Range(10f, 14f);
             // CityLabBuilder.PaintedCentreZ; opt in for synthetic experiments only.
-            float z = manhole ? (Range(0, 1) > .5f ? -1.06f : .24f) : useCenterlineFacilities ? -.41f : -2.05f;
+            float z = manhole ? (Range(0, 1) > .5f ? -1.06f : .24f) : (useCenterlineFacilities || (post && useMarkedDelineatorRegion)) ? -.41f : -2.05f;
             float ground = Ground(x, z);
             float size = Range(.85f, 1.15f);
             var reference = new Vector3(x, ground, z);
